@@ -1,26 +1,28 @@
 ﻿#pragma once
 #include <iostream>
+#include <cstdio>
 #include <cstring>
 #include <cmath>
-#include <windows.h>
+#include <chrono>
+#include <thread>
 inline void s0m3() {
     std::string text = "You choosed it by yourself...";
     std::string e = "3nj0y!";
     for (int i = 0; i < text.length(); i++) {
-        std::cout << text[i];
-        Sleep(60);
+        std::cout << text[i] << std::flush;
+        std::this_thread::sleep_for(std::chrono::milliseconds(60));
     }
-    Sleep(1200);
+    std::this_thread::sleep_for(std::chrono::milliseconds(1200));
     for (int i = 0; i < text.length(); i++) {
-        std::cout << "\b \b";
-        Sleep(55);
+        std::cout << "\b \b" << std::flush;
+        std::this_thread::sleep_for(std::chrono::milliseconds(55));
     }
-    Sleep(1000);
+    std::this_thread::sleep_for(std::chrono::milliseconds(1000));
     for (int i = 0; i < e.length(); i++) {
-        std::cout << e[i];
-        Sleep(250);
+        std::cout << e[i] << std::flush;
+        std::this_thread::sleep_for(std::chrono::milliseconds(250));
     }
-    Sleep(3000);
+    std::this_thread::sleep_for(std::chrono::milliseconds(3000));
 }
 inline void s3cr3t() {
     float A = 0, B = 0;
@@ -61,6 +63,7 @@ inline void s3cr3t() {
             A += 0.00004;
             B += 0.00002;
         }
-        Sleep(15);
+        std::fflush(stdout);
+        std::this_thread::sleep_for(std::chrono::milliseconds(15));
     }
 }

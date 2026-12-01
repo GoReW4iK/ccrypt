@@ -2,8 +2,9 @@
 #include <iostream>
 #include <cstring>
 #include <cmath>
-#include <windows.h>
 #include <cstdlib>
+#include <chrono>
+#include <thread>
 inline void Sweap() {
 #ifdef _WIN32 // проверка операционной системы
     std::system("cls"); // очистка терминала в Windows
@@ -44,36 +45,36 @@ inline void about() {
 )";
 
     for (int i = 0; i < b.length(); i++) {
-        std::cout << b[i];
-        Sleep(75);
+        std::cout << b[i] << std::flush;
+        std::this_thread::sleep_for(std::chrono::milliseconds(75));
     }
-    Sleep(1000);
+    std::this_thread::sleep_for(std::chrono::milliseconds(1000));
     for (int i = 0; i < b.length(); i++) {
-        std::cout << "\b \b";
-        Sleep(60);
+        std::cout << "\b \b" << std::flush;
+        std::this_thread::sleep_for(std::chrono::milliseconds(60));
     }
-    Sleep(1000);
+    std::this_thread::sleep_for(std::chrono::milliseconds(1000));
     for (int i = 0; i < a.length(); i++) {
-        std::cout << a[i];
-        Sleep(60);
+        std::cout << a[i] << std::flush;
+        std::this_thread::sleep_for(std::chrono::milliseconds(60));
     }
     std::cout << std::endl;
     for (int i = 0; i < nick.length(); i++) {
-        std::cout << nick[i];
-        Sleep(5);
+        std::cout << nick[i] << std::flush;
+        std::this_thread::sleep_for(std::chrono::milliseconds(5));
     }
-    Sleep(1500);
+    std::this_thread::sleep_for(std::chrono::milliseconds(1500));
     Sweap();
     for (int i = 0; i < c.length(); i++) {
-        std::cout << c[i];
-        Sleep(5);
+        std::cout << c[i] << std::flush;
+        std::this_thread::sleep_for(std::chrono::milliseconds(5));
     }
     for (int i = 0; i < lib.length(); i++) {
-        std::cout << lib[i];
-        Sleep(1);
+        std::cout << lib[i] << std::flush;
+        std::this_thread::sleep_for(std::chrono::milliseconds(1));
     }
     std::cout << std::endl;
-    Sleep(1500);
+    std::this_thread::sleep_for(std::chrono::milliseconds(1500));
     Sweap();
     for (int i = 0; i < lib.length(); i++) {
         std::cout << lib[i];
